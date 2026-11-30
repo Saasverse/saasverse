@@ -72,6 +72,14 @@
 
   <!-- Blog -->
   <url><loc>https://www.saasverse.in/blogs</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.saasverse.in/blogs/salesforce-storage-limits</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.saasverse.in/blogs/salesforce-release-management</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.saasverse.in/blogs/salesforce-sandbox</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.saasverse.in/blogs/hubspot-vs-salesforce</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.saasverse.in/blogs/salesforce-case-management-blog</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.saasverse.in/blogs/salesforce-integration-blog</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.saasverse.in/blogs/hire-salesforce-consultant-blog</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.saasverse.in/blogs/salesforce-consulting-blog</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.saasverse.in/blogs/salesforce-implementation-blog</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.saasverse.in/blogs/salesforce-sales-cloud-blog</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.saasverse.in/blogs/salesforce-crm-blog</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
