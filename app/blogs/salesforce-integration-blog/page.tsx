@@ -45,7 +45,14 @@ const CSS = String.raw`
 .hsc-faq summary {
  
 }
+.hsc-toc ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
 
+.hsc-toc li {
+  display: list-item;
+}
 .hsc-srOnly {
   position: absolute;
   width: 1px;

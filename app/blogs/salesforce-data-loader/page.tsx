@@ -63,6 +63,8 @@ const CSS = String.raw`
 .hsc-toc ol {
   margin: 0;
   padding-left: 1.2rem;
+  list-style-type: decimal;
+  list-style-position: outside;
 }
 
 .hsc-toc li {
@@ -234,6 +236,17 @@ const CSS = String.raw`
 .hsc-plainList {
   padding-left: 1.4rem;
   margin: 0 0 1.25rem;
+}
+
+/* Tailwind Preflight removes native list markers, so restore them here. */
+ol.hsc-plainList {
+  list-style-type: decimal;
+  list-style-position: outside;
+}
+
+ul.hsc-plainList {
+  list-style-type: disc;
+  list-style-position: outside;
 }
 
 .hsc-plainList li {

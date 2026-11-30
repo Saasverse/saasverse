@@ -61,7 +61,17 @@ const CSS = `
   margin: 0 auto;
   padding: 2.5rem 1.25rem 5rem;
 }
+.sandbox-toc ol {
+  margin: 0;
+  padding-left: 1.5rem;
+  list-style-type: decimal;
+  list-style-position: outside;
+}
 
+.sandbox-toc li {
+  display: list-item;
+  margin: .4rem 0;
+}
 .sandbox-toc {
   background: var(--wash);
   border-left: 4px solid var(--brand);

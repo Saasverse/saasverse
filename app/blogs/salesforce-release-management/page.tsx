@@ -28,7 +28,14 @@ const CSS = String.raw`
   color: var(--ink);
   background: var(--paper);
 }
+.hsc-toc ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
 
+.hsc-toc li {
+  display: list-item;
+}
 .hsc-srOnly {
   position: absolute;
   width: 1px;

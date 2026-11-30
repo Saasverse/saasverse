@@ -77,7 +77,14 @@ const CSS = String.raw`
   color: #b9c6ee;
   font-style: italic;
 }
+.hsc-toc ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
 
+.hsc-toc li {
+  display: list-item;
+}
 /* Layout */
 .hsc-layout {
   max-width: 62rem;

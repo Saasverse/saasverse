@@ -196,7 +196,14 @@ const CSS = String.raw`
   flex-direction: column;
   gap: 0.25rem;
 }
+.hsc-toc ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
 
+.hsc-toc li {
+  display: list-item;
+}
 .hsc-stats strong {
   font-size: 1.8rem;
   line-height: 1.2;
