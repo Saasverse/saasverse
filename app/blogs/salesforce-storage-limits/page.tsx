@@ -8,9 +8,9 @@ import BlogSlider from "@/app/components/BlogSlider";
 const display = Bricolage_Grotesque({ variable: "--font-display", display: "swap", subsets: ["latin"] });
 const text = Newsreader({ variable: "--font-text", display: "swap", subsets: ["latin"] });
 
-const URL_PATH = "https://www.saasverse.in/blogs/salesforce-storage-limits";
-const TITLE = "Salesforce Storage Limits: Data and File Storage Guide";
-const DESCRIPTION = "Salesforce storage limits explained: data and file storage by edition, what counts against each, what happens when you run out, and how to free up space.";
+const URL_PATH = "https://www.saasverse.in/blogs/salesforce-data-loader";
+const TITLE = "Salesforce Data Loader: What It Is and How to Use It";
+const DESCRIPTION = "Salesforce Data Loader explained: what it does, when to use it instead of the Data Import Wizard, how to install it, and how to run a safe first load.";
 
 const CSS = String.raw`
 .hsc-page {
@@ -448,38 +448,39 @@ const CSS = String.raw`
 }
 `;
 
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: URL_PATH },
   openGraph: {
     title: TITLE, description: DESCRIPTION, url: URL_PATH, type: "article", siteName: "Saasverse",
-    images: [{ url: "/images/blogs/salesforce-storage-limits.webp", width: 1200, height: 630, alt: TITLE }],
+    images: [{ url: "/images/blogs/salesforce-data-loader.webp", width: 1200, height: 630, alt: TITLE }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/images/blogs/salesforce-storage-limits.webp"] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/images/blogs/salesforce-data-loader.webp"] },
 };
 
 const toc = [
-  { id: "storage-limits", label: "What are Salesforce storage limits?" },
-  { id: "much-storage-edition", label: "How much storage does each edition get?" },
-  { id: "data-storage-calculated", label: "How is data storage calculated?" },
-  { id: "check-storage-usage", label: "How do you check storage usage?" },
-  { id: "happens-when-exceed", label: "What happens when you exceed the limit?" },
-  { id: "free-up-storage", label: "How do you free up Salesforce storage?" },
+  { id: "what-is-data-loader", label: "What is Salesforce Data Loader?" },
+  { id: "data-loader-vs-import-wizard", label: "Data Loader vs Data Import Wizard" },
+  { id: "install", label: "How do you install Salesforce Data Loader?" },
+  { id: "run-a-load", label: "How do you run a load with Data Loader?" },
+  { id: "settings", label: "Which Data Loader settings matter most?" },
+  { id: "limitations", label: "What are the limitations of Salesforce Data Loader?" },
   { id: "why-saasverse", label: "Why Saasverse?" },
   { id: "conclusion", label: "Conclusion" },
   { id: "faq", label: "Frequently asked questions" },
 ];
 
 const faqs = [
-  ["What is the difference between data storage and file storage in Salesforce?", "Data storage holds records such as accounts, contacts, cases, tasks and custom object records, counted at a fixed size of about 2 KB each for most objects. File storage holds uploaded files, attachments, Chatter files and documents, counted at their actual size. Each has its own limit, and filling one does not use up the other."],
-  ["How much data storage does Salesforce give per user?", "Enterprise and Professional editions add 20 MB of data storage per user license on top of a 10 GB base. Performance and Unlimited editions add 120 MB per user license, or 20 MB for Lightning Platform Starter licenses. Developer Edition orgs get a fixed 5 MB, and custom licenses vary."],
-  ["How do I check storage usage in Salesforce?", "In Setup, enter Storage Usage in the Quick Find box and open the Storage Usage page. It shows data and file storage limits and use, storage by record type, top users and the largest files. You need the Manage Internal Users and Manage Users permissions, and the figures update asynchronously."],
-  ["What happens if Salesforce data storage is full?", "Salesforce Help says a production org keeps running after it passes 100% of data storage, but performance will degrade at some point beyond that, which can't be predicted exactly. Full sandboxes enforce the limit strictly, so a sandbox copied from an overfull org may not let you create records."],
-  ["How much storage does one Salesforce record use?", "Most Salesforce records use about 2 KB of data storage, whatever their field count. Person accounts and Knowledge articles use 4 KB, campaigns 8 KB and campaign members 1 KB. Email messages count at their real size, so a 100 KB HTML email uses 100 KB of data storage."],
-  ["Do attachments count against data storage or file storage?", "Attachments count against file storage, along with Files home, Salesforce CRM Content, Chatter files, user photos and the Documents tab. Notes count against data storage. Images placed inside rich text fields on Knowledge articles are stored in file storage, not in the article's data storage."],
-  ["How can I reduce Salesforce storage without losing data?", "Back up first, then delete records with no business value, merge duplicates and fix the automation that keeps creating extra records. For records you must keep, use an archive such as big objects, Salesforce Archive or a third-party archive tool, so the data stays available outside your normal storage limit."],
-  ["Should we buy more Salesforce storage or clean up first?", "Clean up first in most cases. Buying storage without fixing the source of growth only delays the problem, and many orgs free a large share of space by removing old logs, automated tasks and duplicates. Buy extra storage when the remaining data is needed and archiving doesn't fit how your team works."],
+  ["What is Data Loader in Salesforce?", "Data Loader is a free client application from Salesforce for bulk importing, updating, upserting, deleting and exporting records. You install it on Windows or macOS, connect to your org with OAuth and map CSV columns to Salesforce fields. It supports all standard and custom objects and writes success and error logs for every run."],
+  ["Is Salesforce Data Loader free?", "Yes. Salesforce provides Data Loader as a free download from its Developers site, and the source code is public on GitHub. Your org still needs API access and a supported edition. Salesforce's guide lists Enterprise, Performance, Unlimited and Developer editions. The user also needs the API Enabled permission."],
+  ["What is the difference between Data Loader and the Data Import Wizard?", "The Data Import Wizard runs in the browser, handles up to 50,000 records and can block duplicates on common objects. Data Loader is a desktop app for up to 150 million records with Bulk API 2.0, supports all objects, and can delete, hard delete and export. Use the wizard for small, simple imports."],
+  ["How many records can Data Loader handle?", "Data Loader supports CSV files of up to 150 million records with Bulk API 2.0, according to Salesforce's Data Loader Guide. With the older Bulk API, the download page lists 5 million. For very large files, use Bulk API 2.0, test in a sandbox first and expect automation in your org to affect load speed."],
+  ["What date format does Salesforce Data Loader use?", "Salesforce recommends yyyy-MM-ddTHH:mm:ss.SSS+/-HHmm, which includes the time zone offset. Simple formats such as yyyy-MM-dd and MM/dd/yyyy also work. For day-first dates, turn on the European date format setting. Set the time zone in Settings so dates without a time zone don't shift by a day."],
+  ["Can Data Loader run on Mac or Linux?", "Data Loader officially runs on macOS 13, 14 and 15 and on Windows 10 and 11. Linux is not officially supported, though the GitHub project shares unofficial steps. Command line batch mode, which is used for scheduled loads, is officially supported only on Windows, so plan scheduled jobs on a Windows machine or server."],
+  ["How do I avoid duplicates when loading data?", "Use upsert with an External ID field, such as the record ID from your old system, so matching rows update instead of creating copies. Switch on Salesforce duplicate rules before the load, clean the CSV first and run a 50-record test. Data Loader itself does not run the wizard's duplicate matching."],
+  ["Can I undo a Data Loader update or delete?", "Data Loader has no undo button. Records deleted normally go to the Recycle Bin and can be restored for a limited time, but hard-deleted records skip it. Updated values are overwritten. That's why you export the affected records with their IDs before every load, so you can reload the old values if needed."],
 ];
 
 function DataTable({ caption, head, rows }: { caption: string; head: string[]; rows: string[][] }) {
@@ -495,161 +496,141 @@ export default function Page() {
   const jsonLd = [
     {
       "@context": "https://schema.org", "@type": "BlogPosting",
-      headline: "Salesforce Storage Limits: How Data and File Storage Work",
+      headline: "Salesforce Data Loader: What It Is and How to Use It Safely",
       description: DESCRIPTION, mainEntityOfPage: { "@type": "WebPage", "@id": URL_PATH },
-      image: ["https://www.saasverse.in/images/blogs/salesforce-storage-limits.webp"],
+      image: ["https://www.saasverse.in/images/blogs/salesforce-data-loader.webp"],
       author: { "@type": "Person", name: "Poorvi Tailang", jobTitle: "Salesforce Developer", worksFor: { "@type": "Organization", name: "Saasverse", url: "https://www.saasverse.in" } },
       publisher: { "@type": "Organization", name: "Saasverse", url: "https://www.saasverse.in" },
-      datePublished: "2026-11-27", dateModified: "2026-11-27", inLanguage: "en-US",
+      datePublished: "2026-11-30", dateModified: "2026-11-30", inLanguage: "en-US",
     },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://www.saasverse.in/" },
       { "@type": "ListItem", position: 2, name: "Blogs", item: "https://www.saasverse.in/blogs" },
-      { "@type": "ListItem", position: 3, name: "Salesforce Storage Limits: How Data and File Storage Work", item: URL_PATH },
+      { "@type": "ListItem", position: 3, name: "Salesforce Data Loader", item: URL_PATH },
     ] },
   ];
 
   return <div className={`hsc-page ${display.variable} ${text.variable}`}>
     <style dangerouslySetInnerHTML={{ __html: CSS }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-    <PageBanner image="/images/banner/banner002.webp" title="Salesforce Storage Limits: Data and File Storage Guide" description="Understand Salesforce data and file storage limits, what counts against each, and how to free up space without losing important records." />
+    <PageBanner image="/images/banner/banner002.webp" title="Salesforce Data Loader: What It Is and How to Use It Safely" description="Learn what Salesforce Data Loader does, when to use it instead of the Data Import Wizard, how to install it and how to run safe bulk data operations." />
     <div className="hsc-layout">
       <aside className="hsc-toc" aria-label="In this guide"><p className="hsc-tocTitle">In this guide</p><ol>{toc.map(item => <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>)}</ol></aside>
       <article className="hsc-article">
-        <p className="text-base leading-7 text-gray-600 mb-6">Salesforce storage limits come in two parts. Data storage holds your records and starts at 10 GB per org in most paid editions, plus a per-user amount. File storage holds attachments and uploaded files and starts at 10 GB per org. Most records use about 2 KB each, so storage fills up from volume, not size.</p>
-        <p>Nobody plans for storage on day one. Then, two or three years in, someone opens Setup and sees the org at 96% of its data limit. Usually the cause is not your customers or deals. It is years of logged emails, automated tasks, duplicate leads and integration logs nobody looks at. This guide explains how Salesforce storage limits work, what fills them, what happens when you go over, and how to get space back without losing anything you need.</p>
+        <p className="text-base leading-7 text-gray-600 mb-6">Salesforce Data Loader is a free desktop app from Salesforce for bulk importing, updating, deleting and exporting records using CSV files. It runs on Windows and macOS, works with standard and custom objects, and handles files of up to 150 million records with Bulk API 2.0. For loads under 50,000 records, the Data Import Wizard is often simpler.</p>
+        <p>Most bad data in Salesforce doesn't come from users typing the wrong thing. It comes from one big load on a Friday afternoon: a CSV with the wrong date format, an update file matched on the wrong column, or a delete that nobody tested first. Salesforce Data Loader is the tool most admins reach for, and it is good at its job. This guide covers what it does, when to use it over the Data Import Wizard, how to install it, and a load routine that keeps your data clean.</p>
 
-        <div className="hsc-takeaways"><h2>Key Takeaways</h2><p className="text-sm text-gray-500">Checked 27 November 2026</p><ul>
-          <li>Enterprise and Professional orgs get 10 GB of data storage plus 20 MB per user license; Performance and Unlimited get 10 GB plus 120 MB per user license.</li>
-          <li>Most Salesforce records use about 2 KB of data storage. Person accounts and articles use 4 KB, campaigns 8 KB.</li>
-          <li>A production org keeps running past 100% data storage, but performance can degrade at a point Salesforce says can't be predicted. Full sandboxes enforce the limit strictly.</li>
-          <li>Setup has no standard history of storage usage, so you only see today's numbers unless you record them yourself.</li>
+        <div className="hsc-takeaways"><h2>Key Takeaways</h2><p className="text-sm text-gray-500">Checked 30 November 2026</p><ul>
+          <li>Data Loader supports CSV files with up to 150 million records when used with Bulk API 2.0.</li>
+          <li>Salesforce recommends the Data Import Wizard for loads under 50,000 records and Data Loader for 50,000 to 150 million.</li>
+          <li>Data Loader needs Java Runtime Environment 17 or later and runs on Windows and macOS. Command line batch mode is Windows only.</li>
+          <li>Hard delete through the Bulk API skips the Recycle Bin, so those records cannot be recovered there.</li>
         </ul></div>
         <ul className="hsc-stats">
-          <li><strong>10 GB</strong><span>base data storage per org in most paid editions</span></li>
-          <li><strong>~2 KB</strong><span>storage used by most Salesforce records</span></li>
-          <li><strong>1 million</strong><span>big object records allocated per org in most editions</span></li>
+          <li><strong>150 million</strong><span>records per CSV file with Bulk API 2.0</span></li>
+          <li><strong>50,000</strong><span>record limit per import in the Data Import Wizard</span></li>
+          <li><strong>10,000</strong><span>maximum import batch size with Bulk API, versus 200 with SOAP API</span></li>
         </ul>
 
-        <section id="storage-limits"><span className="hsc-kicker">The Basics</span><h2>What Are Salesforce Storage Limits?</h2>
-          <p>Salesforce storage limits are the caps on how much record data and how many files your org can hold. They are set by your edition and the number and type of user licenses you buy, and they are measured separately.</p>
-          <p><strong>Data storage</strong> is used by records: accounts, contacts, leads, opportunities, cases, tasks, events, notes, email messages and custom object records. <strong>File storage</strong> is used by anything uploaded: attachments, Files home, Salesforce CRM Content, Chatter files (including user photos), the Documents tab, File fields on Knowledge articles and Site.com assets.</p>
-          <p>The two pools don't share space. You can be at 95% of data storage and 20% of file storage at the same time, and the fix for each is different.</p>
-          <DataTable caption="Difference between Salesforce data storage and file storage" head={["","Data storage","File storage"]} rows={[
-            ["What uses it","Records (standard and custom objects)","Uploaded files and attachments"],
-            ["How it is counted","Fixed size per record, about 2 KB for most objects","Actual size of each file"],
-            ["What usually fills it","Tasks, email messages, duplicates, integration and log records","Large PDFs, images, old attachments, Chatter uploads"],
-            ["Typical fix","Delete, merge or archive records","Delete, compress or move files to other storage"],
+        <section id="what-is-data-loader"><span className="hsc-kicker">The Basics</span><h2>What Is Salesforce Data Loader?</h2>
+          <p>Salesforce Data Loader is a client application for bulk import and export of Salesforce data. You install it on your computer, log in to your org, point it at a CSV file and map the columns to Salesforce fields.</p>
+          <p>It can run seven kinds of operations:</p>
+          <ul className="hsc-plainList">
+            <li><strong>Insert:</strong> create new records</li><li><strong>Update:</strong> change existing records, matched by Salesforce record ID</li>
+            <li><strong>Upsert:</strong> update a record if it matches, create it if not, matched by record ID or an External ID field</li>
+            <li><strong>Delete:</strong> send records to the Recycle Bin</li><li><strong>Hard delete:</strong> remove records permanently (Bulk API only)</li>
+            <li><strong>Export:</strong> pull records out to a CSV file</li><li><strong>Export all:</strong> export including deleted and archived records</li>
+          </ul>
+          <p>Every run produces two log files, one for successes and one for errors, each in CSV format. The error file lists every failed row and why it failed, so you can fix and reload just those rows.</p>
+          <p>The <a href="https://developer.salesforce.com/docs/platform/data-loader-impl/guide/data-loader-intro.html" target="_blank" rel="nofollow noopener">Salesforce Data Loader Guide</a> lists Enterprise, Performance, Unlimited and Developer editions, and the user needs the API Enabled permission plus the normal permission for each operation.</p>
+        </section>
+
+        <section id="data-loader-vs-import-wizard"><span className="hsc-kicker">Choosing a Tool</span><h2>Data Loader vs Data Import Wizard: Which Should You Use?</h2>
+          <p>Use the Data Import Wizard for loads under 50,000 records into common objects when you want built-in duplicate checks. Use Data Loader for bigger loads, objects the wizard doesn't support, deletes, exports and scheduled jobs.</p>
+          <p>Salesforce's own guidance on <a href="https://developer.salesforce.com/docs/platform/data-loader-impl/guide/when-to-use-the-data-loader.html" target="_blank" rel="nofollow noopener">when to use Data Loader instead of the Data Import Wizard</a> comes down to this:</p>
+          <DataTable caption="Data Loader compared with Data Import Wizard" head={["Feature","Data Import Wizard","Data Loader"]} rows={[
+            ["Where it runs","In the browser, inside Setup","Desktop app on Windows or macOS"],
+            ["Records per load","Up to 50,000","Up to 150 million with Bulk API 2.0"],
+            ["Objects","Accounts, contacts, leads, solutions, person accounts, campaign members and custom objects","All objects, including custom objects"],
+            ["Operations","Import and update","Insert, update, upsert, delete, hard delete, export, export all"],
+            ["Duplicate prevention","Matches on account name and site, contact email or lead email","No wizard-style matching; you control matching with IDs or External IDs"],
+            ["Scheduling","No","Command line batch mode on Windows"],
+            ["Best for","One-off imports by an admin","Large loads, migrations, clean-ups and backups"],
           ]} />
+          <p>A third option is dataloader.io, a web-based tool from Salesforce that runs on MuleSoft's Anypoint Platform. It needs no install and can schedule imports and exports, which suits teams that don't want to keep a desktop app updated.</p>
         </section>
 
-        <section id="much-storage-edition"><span className="hsc-kicker">Allocations</span><h2>How Much Storage Does Each Salesforce Edition Get?</h2>
-          <p>Most paid editions start with 10 GB of data storage and 10 GB of file storage per org. Data storage then grows with each user license: 20 MB per user in Enterprise and Professional, and 120 MB per user in Performance and Unlimited.</p>
-          <p>These figures come from Salesforce's <a href="https://help.salesforce.com/s/articleView?id=xcloud.overview_storage.htm&amp;language=en&amp;type=5" rel="nofollow noopener" target="_blank">Data and File Storage Allocations</a> page, checked on 27 November 2026:</p>
-          <DataTable caption="Salesforce storage allocation by edition" head={["Edition","Data storage per org","Extra data storage per user license","File storage per org"]} rows={[
-            ["Contact Manager, Group, Professional, Enterprise","10 GB","20 MB","10 GB"],
-            ["Performance, Unlimited","10 GB","120 MB (20 MB for Lightning Platform Starter licenses)","10 GB"],
-            ["Essentials, Starter","10 GB","See note below","1 GB"],
-            ["Developer","5 MB","Not applicable","20 MB"],
-          ]} />
-          <p>A few things worth knowing:</p>
-          <ul className="hsc-plainList">
-            <li>Salesforce's own example: a Professional Edition org with 10 users gets 10 GB plus 200 MB, so 10.2 GB of data storage in total.</li>
-            <li>The same page describes Essentials and Starter as getting 10 GB "plus incrementally added user storage" while its table shows no per-user figure. Check your own Storage Usage page for the real number.</li>
-            <li>If your org uses custom user licenses, Salesforce says to contact them for your exact storage amount.</li>
-            <li>Most editions also get storage for 1 million big object records per org, separate from normal data storage.</li>
-          </ul>
-        </section>
-
-        <section id="data-storage-calculated"><span className="hsc-kicker">The Math</span><h2>How Is Salesforce Data Storage Calculated?</h2>
-          <p>Salesforce counts most records as about 2 KB each, no matter how many fields you fill in. That works out to roughly 500,000 records per GB of data storage.</p>
-          <p>Salesforce Help's <a href="https://help.salesforce.com/s/articleView?id=000383664&amp;language=en_US&amp;type=1" rel="nofollow noopener" target="_blank">estimated record size by object type</a> lists the exceptions:</p>
-          <ul className="hsc-plainList">
-            <li><strong>Person accounts:</strong> 4 KB, because each one is an account and a contact together</li>
-            <li><strong>Knowledge articles:</strong> 4 KB (images inside rich text fields go to file storage)</li>
-            <li><strong>Campaigns:</strong> 8 KB</li>
-            <li><strong>Campaign members:</strong> 1 KB</li>
-            <li><strong>Email messages:</strong> sized by content, so a 100 KB HTML email uses 100 KB of data storage</li>
-          </ul>
-          <p>This is why storage problems are usually about volume. One flow that creates a task for every inbound email, or an integration that writes a log record for every sync, can add hundreds of thousands of records a year. Email-to-Case is another common one, because HTML emails count at their real size.</p>
-          <p>A few other rules from Salesforce Help: archived activities still count against storage, while products, price books, price book entries and assets don't count at all. Storage is calculated in binary values, where 1 MB equals 1,024 KB.</p>
-          <aside className="hsc-callout"><p><strong>Running low and not sure what to delete?</strong> Our <Link href="/salesforce-support-and-maintenance-services">Salesforce support and maintenance services</Link> team reviews where your storage goes, agrees a clean-up plan with you, and backs up data before anything is removed. We sign an NDA before we look at your org.</p></aside>
-        </section>
-
-        <section id="check-storage-usage"><span className="hsc-kicker">Monitoring</span><h2>How Do You Check Your Salesforce Storage Usage?</h2>
-          <p>Go to Setup, type "Storage Usage" in Quick Find and open the Storage Usage page. It shows your limit and current use for data and file storage, storage by record type, the top users by storage and the largest files.</p>
-          <p>You need the "Manage Internal Users" and "Manage Users" permissions to see it. Two things catch people out:</p>
-          <ul className="hsc-plainList">
-            <li><strong>The numbers aren't live.</strong> Salesforce calculates storage asynchronously, so a big delete may take a while to show.</li>
-            <li><strong>There's no history.</strong> Salesforce Help says there's no standard way to track historical storage usage. If you want to see a trend, note the data and file percentages on the first of each month in a simple sheet. After three months you'll know your growth rate and roughly when you'll hit 100%.</li>
-          </ul>
-          <p>When you look at the record type list, check these first:</p>
+        <section id="install"><span className="hsc-kicker">Setup</span><h2>How Do You Install Salesforce Data Loader?</h2>
+          <p>Install Java Runtime Environment 17 or later, download the latest Data Loader zip from Salesforce Developers, unzip it and run the installer. The whole process takes about 15 minutes.</p>
           <ol className="hsc-plainList">
-            <li>Tasks and events, especially ones created by automation</li>
-            <li>Email messages</li>
-            <li>Custom objects with "log", "history" or "sync" in the name</li>
-            <li>Leads and contacts (duplicates and old, never-contacted records)</li>
-            <li>Cases closed more than a few years ago</li>
+            <li><strong>Check your computer.</strong> Salesforce supports Windows 10 and 11 and macOS 13, 14 and 15. Linux is not officially supported.</li>
+            <li><strong>Install Java.</strong> Install JRE 17 or later. Salesforce gives Azul Zulu and Eclipse Temurin as examples. Set JAVA_HOME if the installer asks for it.</li>
+            <li><strong>Download Data Loader.</strong> Get the current zip from the <a href="https://developer.salesforce.com/tools/data-loader" target="_blank" rel="nofollow noopener">Salesforce Data Loader download page</a>. Salesforce updates it every release and doesn't support older versions.</li>
+            <li><strong>Run the installer.</strong> On Windows run install.bat; on macOS run install.command. On macOS 15 you may need to allow it under Privacy and Security.</li>
+            <li><strong>Log in with OAuth.</strong> Data Loader connects with OAuth 2.0. For version 64.0.2 and later, Salesforce recommends an External Client App in your org for login, set up by your admin.</li>
           </ol>
-          <p>If a custom object you don't recognize is near the top, it is often left over from an old integration. Our guide to <Link href="/blogs/salesforce-integration-blog">Salesforce integration types and patterns</Link> covers how to design syncs that don't leave piles of records behind.</p>
         </section>
 
-        <section id="happens-when-exceed"><span className="hsc-kicker">Over the Limit</span><h2>What Happens When You Exceed Your Salesforce Storage Limit?</h2>
-          <p>In production, nothing stops on the day you pass 100%. Salesforce Help says the org will continue to run as expected, but at some point beyond 100% performance will be degraded, and that point can't be predicted exactly.</p>
-          <p>The <a href="https://help.salesforce.com/s/articleView?id=000386657&amp;language=en_US&amp;type=1" rel="nofollow noopener" target="_blank">Salesforce Help article on exceeding data storage</a> also explains the sandbox side: storage limits are strictly enforced for Full sandboxes. If a new Full sandbox copies more data than it can hold, you won't be able to create records in it.</p>
-          <p>So the real risks are:</p>
-          <ul className="hsc-plainList">
-            <li><strong>Slower performance</strong> in an org that is well over its limit</li>
-            <li><strong>Blocked testing</strong>, because a Full sandbox copied from an overfull production org may not accept new records. Our guide to <Link href="/blogs/salesforce-sandbox">Salesforce sandbox types and limits</Link> explains how each sandbox type handles storage.</li>
-            <li><strong>Unplanned spend</strong>, because buying extra storage under time pressure leaves little room to compare options</li>
-          </ul>
-          <p>Treat 80% as your warning line. It gives you time to clean up or plan an archive before anything slows down.</p>
-        </section>
-
-        <section id="free-up-storage"><span className="hsc-kicker">Clean-Up</span><h2>How Do You Free Up Salesforce Storage?</h2>
-          <p>Start with records nobody needs, then archive what you must keep but rarely open, and only then buy more storage. Always export a backup before deleting anything.</p>
-          <p>Work through it in this order:</p>
+        <section id="run-a-load"><span className="hsc-kicker">Running a Load</span><h2>How Do You Run a Load With Data Loader?</h2>
+          <p>Prepare a clean CSV, test it in a sandbox, choose the operation, map the fields, run a small batch first and then the full file. Always export a backup of the records you're about to change.</p>
+          <p>Here is the routine we follow for any load that touches live data:</p>
           <ol className="hsc-plainList">
-            <li><strong>Back up first.</strong> Run a full data export or use your backup tool so anything deleted can be restored.</li>
-            <li><strong>Find the top three objects</strong> on the Storage Usage page. In most orgs they account for most of the used space.</li>
-            <li><strong>Stop the growth.</strong> Fix the flow, integration or email setting that keeps creating records before you delete old ones, or the space fills right back up.</li>
-            <li><strong>Delete what has no value.</strong> Old automated tasks, test records, integration logs past their useful life and leads that were never contacted.</li>
-            <li><strong>Merge duplicates.</strong> Duplicate rules and matching rules stop new ones; a clean-up pass handles the existing ones.</li>
-            <li><strong>Archive what you must keep.</strong> Move old closed cases, emails or activities to big objects, Salesforce's paid Archive product or a third-party archive, so they stay searchable outside normal data storage.</li>
-            <li><strong>Handle files separately.</strong> Find the largest files on the Storage Usage page, remove duplicates and old versions, and consider keeping large documents in an external document system linked from the record.</li>
-            <li><strong>Set a retention rule.</strong> Agree with each team how long each type of record is kept, write it down and schedule a regular clean-up.</li>
+            <li><strong>Back up first.</strong> Export the records you plan to update or delete, with their IDs, so you can put them back.</li>
+            <li><strong>Clean the CSV.</strong> One header row, one record per row, no merged cells. Save as UTF-8 so accented names survive.</li>
+            <li><strong>Fix dates.</strong> Salesforce recommends yyyy-MM-ddTHH:mm:ss.SSS+/-HHmm. Plain yyyy-MM-dd works for date fields. If your file uses day first, turn on "Use European date format" in Settings.</li>
+            <li><strong>Pick the match key.</strong> For update you need the Salesforce ID column. For upsert, use an External ID field, such as the ID from your old system, so a rerun can't create duplicates.</li>
+            <li><strong>Test in a sandbox.</strong> Run the same file in a sandbox and check automation side effects: flows, validation rules and emails fire on loaded records too. Read our guide to <Link href="/blogs/salesforce-sandbox">Salesforce sandbox types and limits</Link> to choose a suitable test environment.</li>
+            <li><strong>Map and save the mapping.</strong> Map each column, then save the mapping file (.sdl) so the next load uses the same setup.</li>
+            <li><strong>Run 50 records.</strong> Load a small slice in production, open a few records and check them on screen.</li>
+            <li><strong>Run the rest and read the error file.</strong> Fix failed rows and reload only those.</li>
           </ol>
-          <p>A storage clean-up checklist you can copy:</p>
+          <aside className="hsc-callout"><p><strong>Planning a big load or a move from another system?</strong> Our <Link href="/salesforce-integration-services">Salesforce integration services</Link> team plans field mapping, External IDs and load order, tests in a sandbox and keeps a rollback file ready. We sign an NDA before we look at your data.</p></aside>
+          <p>A quick checklist before you press Finish:</p>
           <ol className="hsc-checklist">
-            <li>Full backup taken and a test restore checked</li>
-            <li>Data and file storage percentages recorded today</li>
-            <li>Top 5 objects by storage listed with an owner for each</li>
-            <li>Automation or integration creating excess records fixed</li>
-            <li>Delete rules agreed in writing with each team</li>
-            <li>Duplicates merged and duplicate rules switched on</li>
-            <li>Archive option chosen for records that must be kept</li>
-            <li>Largest 50 files reviewed</li>
-            <li>Monthly storage check added to the admin calendar</li>
+            <li>Backup export saved with record IDs</li><li>Same file tested in a sandbox</li><li>Dates, picklist values and owner IDs checked</li>
+            <li>Match key chosen (ID or External ID)</li><li>Automation that sends emails paused or checked</li><li>Mapping file saved</li>
+            <li>50-record test run checked on screen</li><li>Error file reviewed after the full run</li>
           </ol>
-          <p>If nobody on your team has time to own this, you can <Link href="/hire-salesforce-admin">hire a Salesforce admin</Link> part time to run the clean-up and the monthly check.</p>
         </section>
 
-        <section id="why-saasverse"><span className="hsc-kicker">Why Saasverse</span><h2>Why Saasverse for Salesforce Storage and Data Clean-Up?</h2>
+        <section id="settings"><span className="hsc-kicker">Configuration</span><h2>Which Data Loader Settings Matter Most?</h2>
+          <p>Four settings cause most problems: the API type, batch size, time zone and hard delete. Check them before every large load.</p>
+          <p>The <a href="https://developer.salesforce.com/docs/platform/data-loader-impl/guide/configuring-the-data-loader.html" target="_blank" rel="nofollow noopener">Data Loader settings reference</a> covers each one:</p>
           <ul className="hsc-plainList">
-            <li>Salesforce Partner with Navigator Expert status</li>
-            <li>50+ certified people across admin, developer, consultant and architect roles</li>
-            <li>120+ projects for 41 clients in 19 countries</li>
-            <li>ISO 27001 and Cyber Essentials Plus certified</li>
-            <li>Offices in Jaipur and Boston</li>
-            <li>Rated 5.0 on Clutch</li>
+            <li><strong>Bulk API vs SOAP API.</strong> Data Loader uses the SOAP API by default. Switch on "Use Bulk API" or "Use Bulk API 2.0" for large files. Bulk API 2.0 sets batch size automatically.</li>
+            <li><strong>Batch size.</strong> The maximum import batch size is 200 records for SOAP and 10,000 for Bulk API. Smaller batches help when triggers or flows hit limits.</li>
+            <li><strong>Time zone.</strong> If a date has no time zone, Data Loader uses this setting, or your computer's time zone if it's blank. Wrong settings shift dates by a day.</li>
+            <li><strong>Hard delete.</strong> Only works with Bulk API and needs the "Bulk API Hard Delete" permission. Records skip the Recycle Bin, so keep this permission to one or two admins.</li>
+          </ul>
+          <p>Deleting records you no longer need is also the quickest way to win back space when an org nears its <Link href="/blogs/salesforce-storage-limits">Salesforce storage limits</Link>. Just export first.</p>
+        </section>
+
+        <section id="limitations"><span className="hsc-kicker">Limits</span><h2>What Are the Limitations of Salesforce Data Loader?</h2>
+          <p>Data Loader has no duplicate checking of its own, no scheduling on macOS, no official Linux support, and it can't undo a load. Most failures come from the file and the org's automation, not the tool.</p>
+          <ul className="hsc-plainList">
+            <li><strong>No undo.</strong> A wrong update overwrites values. Your backup export is the only rollback.</li>
+            <li><strong>No built-in duplicate checks.</strong> Unlike the wizard, it creates whatever is in the file, unless you upsert on an External ID or your duplicate rules block it.</li>
+            <li><strong>Automation runs on every row.</strong> Flows, triggers and validation rules fire on loaded records, which can slow a load or send emails you didn't plan.</li>
+            <li><strong>Scheduling is Windows only.</strong> Command line batch mode is officially supported only on Windows.</li>
+            <li><strong>One object per run.</strong> Related records need loading in order, parents first, then children with lookups by ID or External ID.</li>
+            <li><strong>Desktop upkeep.</strong> Someone has to keep Java and Data Loader updated each release.</li>
+          </ul>
+          <p>If loads like this happen every week, it's usually a sign they should be an integration or a scheduled job instead of a manual task.</p>
+        </section>
+
+        <section id="why-saasverse"><span className="hsc-kicker">Why Saasverse</span><h2>Why Saasverse for Salesforce Data Loads and Clean-Up?</h2>
+          <ul className="hsc-plainList">
+            <li>Salesforce Partner with Navigator Expert status</li><li>50+ certified people across admin, developer, consultant and architect roles</li>
+            <li>120+ projects for 41 clients in 19 countries</li><li>ISO 27001 and Cyber Essentials Plus certified</li>
+            <li>Offices in Jaipur and Boston</li><li>Rated 5.0 on Clutch</li>
           </ul>
         </section>
 
-        <section id="conclusion"><h2>Conclusion: Watch the Trend, Fix the Source</h2>
-          <p>Salesforce storage limits are simple once you split them in two. Data storage counts records at about 2 KB each and starts at 10 GB plus a per-user amount. File storage counts the real size of uploads and starts at 10 GB per org in most paid editions. Check the Storage Usage page every month, treat 80% as your warning line, fix whatever keeps creating records, and archive before you buy.</p>
-          <p>If your org is close to its limit and you want a clean-up plan you can trust, <Link href="/contact-us">talk to Saasverse</Link>. We reply within 24 hours.</p>
-          <div className="hsc-cta"><h3 className="text-xl md:text-2xl font-bold mb-3">Need Help Managing Salesforce Storage?</h3><p className="text-gray-200">Talk to our Salesforce team about reviewing storage usage, cleaning up unnecessary records and planning an archive.</p><Link href="/contact-us" className="hsc-button">Book a Free Consultation</Link></div>
+        <section id="conclusion"><h2>Conclusion: A Good Load Starts Before You Open Data Loader</h2>
+          <p>Salesforce Data Loader is the right tool for large imports, updates, deletes and exports, and the Data Import Wizard is often enough for small imports with duplicate checks. The tool itself is simple. The risk sits in the file, the match key and the automation in your org. Back up, test in a sandbox, run a small batch, then read the error file.</p>
+          <p>If you'd like someone to own this work, you can <Link href="/hire-salesforce-admin">hire a Salesforce admin</Link> from our team part time, or <Link href="/contact-us">talk to Saasverse about your data load</Link>. We reply within 24 hours.</p>
+          <div className="hsc-cta"><h3 className="text-xl md:text-2xl font-bold mb-3">Need Help With Salesforce Data Loading?</h3><p className="text-gray-200">Talk to our Salesforce team about planning imports, mapping fields, testing data loads and protecting your records.</p><Link href="/contact-us" className="hsc-button">Book a Free Consultation</Link></div>
         </section>
 
         <section id="faq"><h2>Frequently Asked Questions</h2><div className="hsc-faq">{faqs.map(([question, answer]) => <details key={question}><summary><h3>{question}</h3></summary><p>{answer}</p></details>)}</div></section>
