@@ -7,40 +7,9 @@ import BlogSlider from '../components/BlogSlider';
 import { Metadata } from 'next';
 
 const blogs = [
+   
     {
     id: 1,
-    slug: 'salesforce-duplicate-management',
-    title: 'Salesforce Duplicate Management: How to Find, Merge and Prevent Duplicates',
-    excerpt:
-      'Salesforce duplicate management is the built-in feature set that finds and handles duplicate records. ',
-    image: '/images/blogs/salesforce-duplicate-management.jpg',
-  },
-    {
-    id: 2,
-    slug: 'salesforce-data-loader',
-    title: 'Salesforce Data Loader: What It Is and How to Use It Safely',
-    excerpt:
-      'Salesforce Data Loader is a free desktop app from Salesforce for bulk importing, updating, deleting and exporting records using CSV files. ',
-    image: '/images/blogs/salesforce-data-loader.webp',
-  },
-    {
-    id: 3,
-    slug: 'salesforce-release-management',
-    title: 'Salesforce Release Management: A Simple Process for Safe Deployments',
-    excerpt:
-      'Salesforce release management is the way you move changes from a sandbox to production in planned, tested batches instead of one edit at a time. ',
-    image: '/images/blogs/salesforce-release-management-process.webp',
-  },
-    {
-    id: 4,
-    slug: 'salesforce-storage-limits',
-    title: 'Salesforce Storage Limits: How Data and File Storage Work',
-    excerpt:
-      'Salesforce storage limits come in two parts. Data storage holds your records and starts at 10 GB per org in most paid editions, plus a per-user amount.',
-    image: '/images/blogs/salesforce-storage-limits.webp',
-  },
-    {
-    id: 5,
     slug: 'salesforce-sandbox',
     title: 'Salesforce Sandbox: Types, Limits and How to Use Them',
     excerpt:
@@ -48,7 +17,7 @@ const blogs = [
     image: '/images/blogs/salesforce-sandbox-types-guide.webp',
   },
     {
-    id: 6,
+    id: 2,
     slug: 'hubspot-vs-salesforce',
     title: 'HubSpot vs Salesforce : Which CRM Fits Your Business?',
     excerpt:
@@ -56,7 +25,7 @@ const blogs = [
     image: '/images/blogs/hubspot-vs-salesforce-crm-comparison.jpg',
   },
     {
-    id: 7,
+    id: 3,
     slug: 'salesforce-case-management-blog',
     title: 'Salesforce Case Management: How It Works and How to Set It Up',
     excerpt:
@@ -64,7 +33,7 @@ const blogs = [
     image: '/images/blogs/salesforce-case-management-guide.jpg',
   },
     {
-    id: 8,
+    id: 4,
     slug: 'salesforce-integration-blog',
     title: 'Salesforce Integration in 2026: Types, Tools, Patterns and Cost',
     excerpt:
@@ -72,7 +41,7 @@ const blogs = [
     image: '/images/blogs/salesforce-integration-guide-2026.webp',
   },
   {
-    id: 9,
+    id: 5,
     slug: 'hire-salesforce-consultant-blog',
     title: 'How to Hire a Salesforce Consultant in India: Cost, Models and What to Check',
     excerpt:
@@ -82,14 +51,14 @@ const blogs = [
  
 
     {
-    id: 10,
+    id: 6,
     slug: 'salesforce-consulting-blog',
     title: 'What Is Salesforce Consulting? A Complete Guide (2026)',
     excerpt:'Salesforce consulting is the professional service of helping businesses plan, implement, customize, integrate, and optimize Salesforce so it actually solves their sales, service, and marketing problems.',
     image: '/images/blogs/Feature.png',
   },
   {
-    id: 11,
+    id: 7,
     slug: 'salesforce-implementation-blog',
     title:
       'Salesforce Implementation: Proven Strategies, Key Steps & Best Practices',
@@ -98,7 +67,7 @@ const blogs = [
     image: '/images/blogs/4.jpg',
   },
   {
-    id: 12,
+    id: 8,
     slug: 'salesforce-sales-cloud-blog',
     title: 'Explore Salesforce Sales Cloud: Features, Benefits & Use Cases',
     excerpt:
@@ -106,7 +75,7 @@ const blogs = [
     image: '/images/blogs/5.jpg',
   },
   {
-    id: 13,
+    id: 9,
     slug: 'wordpress-blog',
     title: 'How to Build a Scalable WordPress Site for Your Business',
     excerpt:
@@ -114,7 +83,7 @@ const blogs = [
     image: '/images/blogs/2.jpg',
   },
   {
-    id: 14,
+    id: 10,
     slug: 'magento-blog',
     title: 'How Expert Magento Developers Can Transform Your Online Store ',
     excerpt:
@@ -122,12 +91,52 @@ const blogs = [
     image: '/images/blogs/3.jpg',
   },
   {
-    id: 15,
+    id: 11,
     slug: 'salesforce-crm-blog',
     title: 'Top Benefits of Using Salesforce CRM for Your Business',
     excerpt:
       'Let us discuss this subject and all the benefits of using Salesforce CRM for your business.',
     image: '/images/blogs/1.jpg',
+  },
+   {
+    id: 12,
+    slug: 'salesforce-duplicate-management',
+    title: 'Salesforce Duplicate Management: How to Find, Merge and Prevent Duplicates',
+    excerpt:
+      'Salesforce duplicate management is the built-in feature set that finds and handles duplicate records. ',
+    image: '/images/blogs/salesforce-duplicate-management.jpg',
+  },
+    {
+    id: 13,
+    slug: 'salesforce-data-loader',
+    title: 'Salesforce Data Loader: What It Is and How to Use It Safely',
+    excerpt:
+      'Salesforce Data Loader is a free desktop app from Salesforce for bulk importing, updating, deleting and exporting records using CSV files. ',
+    image: '/images/blogs/salesforce-data-loader.webp',
+  },
+    {
+    id: 14,
+    slug: 'salesforce-release-management',
+    title: 'Salesforce Release Management: A Simple Process for Safe Deployments',
+    excerpt:
+      'Salesforce release management is the way you move changes from a sandbox to production in planned, tested batches instead of one edit at a time. ',
+    image: '/images/blogs/salesforce-release-management-process.webp',
+  },
+    {
+    id: 15,
+    slug: 'salesforce-storage-limits',
+    title: 'Salesforce Storage Limits: How Data and File Storage Work',
+    excerpt:
+      'Salesforce storage limits come in two parts. Data storage holds your records and starts at 10 GB per org in most paid editions, plus a per-user amount.',
+    image: '/images/blogs/salesforce-storage-limits.webp',
+  },
+    {
+    id: 16,
+    slug: 'salesforce-permission-sets',
+    title: 'Salesforce Permission Sets: What They Are, How They Differ From Profiles and How to Use Them Well',
+    excerpt:
+      'A Salesforce permission set is a bundle of permissions you give to a user on top of their profile. Each user has exactly one profile but can hold many permission sets. ',
+    image: '/images/blogs/salesforce-permission-sets_1.webp',
   },
 
   
@@ -157,7 +166,7 @@ export default function BlogPage() {
         <h2 className="mb-10 text-center text-4xl font-bold">Latest Blogs</h2>
 
         <div className="mx-auto grid max-w-7xl gap-8 px-4 md:grid-cols-2 lg:grid-cols-3">
-          {blogs.map((blog) => (
+         {[...blogs].reverse().map((blog) => (
             <div
               key={blog.id}
               className="flex h-full flex-col overflow-hidden rounded-xl bg-white shadow"
