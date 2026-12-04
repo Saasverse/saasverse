@@ -138,6 +138,14 @@ const blogs = [
       'A Salesforce permission set is a bundle of permissions you give to a user on top of their profile. Each user has exactly one profile but can hold many permission sets. ',
     image: '/images/blogs/salesforce-permission-sets_1.webp',
   },
+    {
+    id: 17,
+    slug: 'salesforce-field-history-tracking',
+    title: 'Salesforce Field History Tracking: How to Set It Up, Its Limits and When You Need Field Audit Trail',
+    excerpt:
+      'Salesforce field history tracking records who changed a field, when, and the old and new values. You can track up to 20 standard and custom fields per object, and tracking starts only from the moment you switch it on.',
+    image: '/images/blogs/salesforce-field-history-tracking.webp',
+  },
 
   
  
