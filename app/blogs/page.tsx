@@ -146,6 +146,14 @@ const blogs = [
       'Salesforce field history tracking records who changed a field, when, and the old and new values. You can track up to 20 standard and custom fields per object, and tracking starts only from the moment you switch it on.',
     image: '/images/blogs/salesforce-field-history-tracking.webp',
   },
+    {
+    id: 18,
+    slug: 'salesforce-validation-rules',
+    title: 'Salesforce Validation Rules: What They Are, How to Write Them and 8 Examples You Can Use',
+    excerpt:
+      'Salesforce validation rules check the data on a record before it is saved. Each rule has a formula and an error message. If the formula returns TRUE, Salesforce blocks the save and shows the message, so the user fixes the data first.',
+    image: '/images/blogs/Blog_Salesforce_Validation_Rules.png',
+  },
 
   
  
