@@ -154,6 +154,14 @@ const blogs = [
       'Salesforce validation rules check the data on a record before it is saved. Each rule has a formula and an error message. If the formula returns TRUE, Salesforce blocks the save and shows the message, so the user fixes the data first.',
     image: '/images/blogs/Blog_Salesforce_Validation_Rules.png',
   },
+    {
+    id: 19,
+    slug: 'salesforce-backup-and-restore',
+    title: 'Salesforce Backup and Restore: Native Options, What They Miss and How to Build a Plan',
+    excerpt:
+      'Salesforce backup and restore means keeping a separate copy of your org is data and metadata, and having a tested way to put it back after a bad import, a faulty automation or an accidental delete.',
+    image: '/images/blogs/Blog_Salesforce_Backup_and_Restore.png',
+  },
 
   
  
