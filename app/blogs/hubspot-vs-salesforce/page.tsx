@@ -1322,7 +1322,7 @@ export default function Page() {
               </p>
 
               <Link
-                href="/contact"
+                href="/contact-us"
                 className="hsc-button"
               >
                 Talk to Saasverse

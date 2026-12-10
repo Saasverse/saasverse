@@ -463,7 +463,7 @@ const CSS = String.raw`
 }
 `;
 const URL_PATH = "https://www.saasverse.in/blogs/salesforce-backup-and-restore";
-const TITLE = "Salesforce Backup and Restore: Native Options, What They Miss and How to Build a Plan";
+const TITLE = "Salesforce Backup and Restore: Options and Recovery Plan";
 const DESCRIPTION = "Understand Salesforce backup and restore options, native export limits, recovery steps and how to build a tested data protection plan.";
 
 export const metadata: Metadata = {

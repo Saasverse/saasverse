@@ -157,10 +157,26 @@ const blogs = [
     {
     id: 19,
     slug: 'salesforce-backup-and-restore',
-    title: 'Salesforce Backup and Restore: Native Options, What They Miss and How to Build a Plan',
+    title: 'Salesforce Backup and Restore: Options and Recovery Plan',
     excerpt:
       'Salesforce backup and restore means keeping a separate copy of your org is data and metadata, and having a tested way to put it back after a bad import, a faulty automation or an accidental delete.',
     image: '/images/blogs/Blog_Salesforce_Backup_and_Restore.png',
+  },
+    {
+    id: 20,
+    slug: 'salesforce-org-merge',
+    title: 'Salesforce Org Merge: When to Combine Two Orgs and How to Plan the Move',
+    excerpt:
+      'A Salesforce org merge means moving the configuration, data, users and integrations of one Salesforce org into another, so the business runs on a single org. ',
+    image: '/images/blogs/Blog_Salesforce_Org_Merge.png',
+  },
+    {
+    id: 21,
+    slug: 'salesforce-change-sets',
+    title: 'Salesforce Change Sets: What They Are, How to Deploy Them and Where They Fall Short',
+    excerpt:
+      'Salesforce change sets move configuration changes from one Salesforce org to another, usually from a sandbox to production. ',
+    image: '/images/blogs/Blog_Salesforce_Change_Sets.png',
   },
 
   

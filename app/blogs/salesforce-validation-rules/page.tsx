@@ -701,7 +701,7 @@ export default function Page() {
               rows={[
                 ["Required field (field level)", "A value that is always needed on every record", "Every save, any source", "Last Name on contacts"],
                 ["Required on page layout", "A value needed when users edit in that layout", "Saves from that page layout only", "Phone on a sales layout"],
-                ["Validation rule", "A value needed or limited under conditions", "Every save, after before-save flows and before triggers", "Amount required at Proposal"],
+                ["Validation rule", "A value needed or limited under conditions", "Every save, after before-save flows and 'before' triggers, but before duplicate rules and 'after' triggers.", "Amount required at Proposal"],
                 ["Before-save flow", "Setting or fixing a value automatically", "Every save, before validation rules", "Copy Billing Country to a region field"],
                 ["Duplicate rule", "Stopping or warning on a second copy of a record", "Every save, after validation rules", "Same email on two contacts"],
               ]}
