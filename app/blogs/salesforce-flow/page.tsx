@@ -584,7 +584,7 @@ Automation
 </p>
 
 
-<h1>Salesforce Flow: What It Is, the Main Flow Types and How to Build Your First One</h1>
+<h2>Salesforce Flow: What It Is, the Main Flow Types and How to Build Your First One</h2>
 
 
 
