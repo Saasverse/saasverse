@@ -178,6 +178,14 @@ const blogs = [
       'Salesforce change sets move configuration changes from one Salesforce org to another, usually from a sandbox to production. ',
     image: '/images/blogs/Blog_Salesforce_Change_Sets.png',
   },
+    {
+    id: 22,
+    slug: 'salesforce-flow',
+    title: 'Salesforce Flow: What It Is, the Main Flow Types and How to Build Your First One',
+    excerpt:
+      'Salesforce Flow is the tool Salesforce gives admins to automate work without writing code.',
+    image: '/images/blogs/Blog_Salesforce_Flow.png',
+  },
 
   
  
