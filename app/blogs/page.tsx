@@ -186,6 +186,14 @@ const blogs = [
       'Salesforce Flow is the tool Salesforce gives admins to automate work without writing code.',
     image: '/images/blogs/Blog_Salesforce_Flow.png',
   },
+    {
+    id: 23,
+    slug: 'salesforce-reports-and-dashboards',
+    title: 'Salesforce Reports and Dashboards: How They Work, How to Build Them and Why the Numbers Dont Match',
+    excerpt:
+      'A Salesforce report is a list of records that meet the criteria you set, such as open opportunities closing this quarter.',
+    image: '/images/blogs/Blog_Salesforce_Reports_and_Dashboards.png',
+  },
 
   
  
