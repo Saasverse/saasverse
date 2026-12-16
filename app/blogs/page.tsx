@@ -194,6 +194,14 @@ const blogs = [
       'A Salesforce report is a list of records that meet the criteria you set, such as open opportunities closing this quarter.',
     image: '/images/blogs/Blog_Salesforce_Reports_and_Dashboards.png',
   },
+    {
+    id: 24,
+    slug: 'lightning-web-components',
+    title: 'What Are Lightning Web Components (LWC)? How They Work, When to Use Them and How to Build One',
+    excerpt:
+      'Lightning Web Components (LWC) is Salesforce way of building custom screens and page components with standard HTML, JavaScript and CSS.',
+    image: '/images/blogs/Blog_Lightning_Web_Components.png',
+  },
 
   
  

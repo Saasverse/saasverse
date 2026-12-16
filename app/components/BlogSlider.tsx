@@ -56,6 +56,78 @@ const blogs = [
       "Salesforce consulting is the professional service of helping businesses plan, implement, customize, integrate, and optimize Salesforce so it actually solves their sales, service, and marketing problems.",
     image: "/images/blogs/Feature.png",
   },
+    {
+    id: 6,
+    slug: 'salesforce-permission-sets',
+    title: 'Salesforce Permission Sets: What They Are, How They Differ From Profiles and How to Use Them Well',
+    excerpt:
+      'A Salesforce permission set is a bundle of permissions you give to a user on top of their profile. Each user has exactly one profile but can hold many permission sets. ',
+    image: '/images/blogs/salesforce-permission-sets_1.webp',
+  },
+    {
+    id: 7,
+    slug: 'salesforce-field-history-tracking',
+    title: 'Salesforce Field History Tracking: How to Set It Up, Its Limits and When You Need Field Audit Trail',
+    excerpt:
+      'Salesforce field history tracking records who changed a field, when, and the old and new values. You can track up to 20 standard and custom fields per object, and tracking starts only from the moment you switch it on.',
+    image: '/images/blogs/salesforce-field-history-tracking.webp',
+  },
+    {
+    id: 8,
+    slug: 'salesforce-validation-rules',
+    title: 'Salesforce Validation Rules: What They Are, How to Write Them and 8 Examples You Can Use',
+    excerpt:
+      'Salesforce validation rules check the data on a record before it is saved. Each rule has a formula and an error message. If the formula returns TRUE, Salesforce blocks the save and shows the message, so the user fixes the data first.',
+    image: '/images/blogs/Blog_Salesforce_Validation_Rules.png',
+  },
+    {
+    id: 9,
+    slug: 'salesforce-backup-and-restore',
+    title: 'Salesforce Backup and Restore: Options and Recovery Plan',
+    excerpt:
+      'Salesforce backup and restore means keeping a separate copy of your org is data and metadata, and having a tested way to put it back after a bad import, a faulty automation or an accidental delete.',
+    image: '/images/blogs/Blog_Salesforce_Backup_and_Restore.png',
+  },
+    {
+    id: 10,
+    slug: 'salesforce-org-merge',
+    title: 'Salesforce Org Merge: When to Combine Two Orgs and How to Plan the Move',
+    excerpt:
+      'A Salesforce org merge means moving the configuration, data, users and integrations of one Salesforce org into another, so the business runs on a single org. ',
+    image: '/images/blogs/Blog_Salesforce_Org_Merge.png',
+  },
+    {
+    id: 11,
+    slug: 'salesforce-change-sets',
+    title: 'Salesforce Change Sets: What They Are, How to Deploy Them and Where They Fall Short',
+    excerpt:
+      'Salesforce change sets move configuration changes from one Salesforce org to another, usually from a sandbox to production. ',
+    image: '/images/blogs/Blog_Salesforce_Change_Sets.png',
+  },
+    {
+    id: 12,
+    slug: 'salesforce-flow',
+    title: 'Salesforce Flow: What It Is, the Main Flow Types and How to Build Your First One',
+    excerpt:
+      'Salesforce Flow is the tool Salesforce gives admins to automate work without writing code.',
+    image: '/images/blogs/Blog_Salesforce_Flow.png',
+  },
+    {
+    id: 13,
+    slug: 'salesforce-reports-and-dashboards',
+    title: 'Salesforce Reports and Dashboards: How They Work, How to Build Them and Why the Numbers Dont Match',
+    excerpt:
+      'A Salesforce report is a list of records that meet the criteria you set, such as open opportunities closing this quarter.',
+    image: '/images/blogs/Blog_Salesforce_Reports_and_Dashboards.png',
+  },
+    {
+    id: 14,
+    slug: 'lightning-web-components',
+    title: 'What Are Lightning Web Components (LWC)? How They Work, When to Use Them and How to Build One',
+    excerpt:
+      'Lightning Web Components (LWC) is Salesforce way of building custom screens and page components with standard HTML, JavaScript and CSS.',
+    image: '/images/blogs/Blog_Lightning_Web_Components.png',
+  },
 ];
 
 export default function BlogSlider() {
@@ -120,7 +192,7 @@ export default function BlogSlider() {
       </div>
 
       <div className="flex flex-1 flex-col p-7">
-        <h3 className="mb-3 h-[56px]  text-lg font-semibold leading-snug text-[#0a1f44] line-clamp-2">
+        <h3 className="mb-3 text-lg font-semibold leading-snug text-[#0a1f44] break-words">
           {blog.title}
         </h3>
 
