@@ -202,6 +202,14 @@ const blogs = [
       'Lightning Web Components (LWC) is Salesforce way of building custom screens and page components with standard HTML, JavaScript and CSS.',
     image: '/images/blogs/Blog_Lightning_Web_Components.png',
   },
+    {
+    id: 25,
+    slug: 'salesforce-cpq',
+    title: 'What Is Salesforce CPQ? How It Works, Key Features and What End of Sale Means for You',
+    excerpt:
+      'Salesforce CPQ (configure, price, quote) is a Salesforce add-on that helps sales reps build accurate quotes: pick the right products and options, apply the right prices and discounts, and send a quote document for approval and signature.',
+    image: '/images/blogs/Blog_Salesforce_CPQ.png',
+  },
 
   
  
