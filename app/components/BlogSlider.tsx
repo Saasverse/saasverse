@@ -128,6 +128,22 @@ const blogs = [
       'Lightning Web Components (LWC) is Salesforce way of building custom screens and page components with standard HTML, JavaScript and CSS.',
     image: '/images/blogs/Blog_Lightning_Web_Components.png',
   },
+   {
+    id: 15,
+    slug: 'salesforce-cpq',
+    title: 'What Is Salesforce CPQ? How It Works, Key Features and What End of Sale Means for You',
+    excerpt:
+      'Salesforce CPQ (configure, price, quote) is a Salesforce add-on that helps sales reps build accurate quotes: pick the right products and options, apply the right prices and discounts, and send a quote document for approval and signature.',
+    image: '/images/blogs/Blog_Salesforce_CPQ.png',
+  },
+    {
+    id: 16,
+    slug: 'what-is-agentforce',
+    title: 'What Is Agentforce? How Salesforce AI Agents Work, What They Can Do and How to Start',
+    excerpt:
+      'Agentforce is Salesforce platform for AI agents. An Agentforce agent reads a request, works out the steps, and then answers or takes action, such as updating a record or booking an appointment, using your Salesforce data and inside rules you set. ',
+    image: '/images/blogs/Blog_What_Is_Agentforce.png',
+  },
 ];
 
 export default function BlogSlider() {
