@@ -226,6 +226,14 @@ const blogs = [
       'Salesforce record types let one object work in different ways for different kinds of records. Each record type can have its own page layout, its own picklist values and, for leads, opportunities, cases and solutions, its own business process.',
     image: '/images/blogs/Blog_Salesforce_Record_Types.png',
   },
+    {
+    id: 28,
+    slug: 'salesforce-soql',
+    title: 'Salesforce SOQL: What It Is, How to Write Queries and the Limits to Plan For',
+    excerpt:
+      'Salesforce SOQL (Salesforce Object Query Language) is the language you use to read records from your Salesforce org.',
+    image: '/images/blogs/Blog_Salesforce_SOQL.png',
+  },
 
   
  
