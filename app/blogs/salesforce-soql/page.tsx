@@ -524,7 +524,20 @@ export default function Page() {
 
           <section id="what-is"><span className="hsc-kicker">The Basics</span><h2>What Is SOQL in Salesforce?</h2>
             <p>SOQL is Salesforce's query language for reading records from one object at a time, plus its related objects. You tell it the object, the fields and the conditions, and it returns the matching rows. It only reads data. Creating, updating and deleting records is done with DML in Apex or with API calls.</p>
-            <p>The Salesforce SOQL and SOSL Reference lists where you can run SOQL: the queryString parameter of a SOAP API query() call, the q parameter of a REST API query request, Apex statements, Visualforce controllers and getter methods, the Salesforce CLI, and the Salesforce extension for Visual Studio Code.</p>
+           <p>
+  The{" "}
+  <a
+    href="https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql.htm"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Salesforce SOQL and SOSL Reference
+  </a>{" "}
+  lists where you can run SOQL: the queryString parameter of a SOAP API
+  query() call, the q parameter of a REST API query request, Apex
+  statements, Visualforce controllers and getter methods, the Salesforce
+  CLI, and the Salesforce extension for Visual Studio Code.
+</p>
             <p>The same reference is clear about what SOQL can't do: you can't use it to perform arbitrary join operations, use wildcards in field lists, or use calculation expressions. That explains most of the surprises people coming from SQL run into.</p>
           </section>
 
@@ -550,8 +563,21 @@ export default function Page() {
             <p><strong>Parent to child (subquery).</strong> Read each account with its contacts:</p>
             <pre className="hsc-code"><code>{`SELECT Name, (SELECT LastName, Email FROM Contacts)\nFROM Account\nLIMIT 10`}</code></pre>
             <p>For custom relationships, swap the __c at the end of the relationship name for __r. A lookup field Project__c becomes Project__r.Name in a query, and a child relationship might be Invoices__r.</p>
-            <p>The relationship query limitations page sets the boundaries: no more than 55 child-to-parent and 20 parent-to-child relationships in one query, and no more than five levels in a child-to-parent path. From API version 58.0, parent-to-child queries can also go five levels deep (two levels on API 57.0 and earlier).</p>
-            <aside className="hsc-callout"><p><strong>Need help with slow queries or governor limit errors?</strong> Saasverse reviews Apex and SOQL and fixes what breaks first. See our <Link href="/salesforce-custom-development">Salesforce custom development services</Link>. We sign an NDA before accessing your org and reply within 24 hours.</p></aside>
+           <p>
+  The{" "}
+  <a
+    href="https://developer.salesforce.com/docs/platform/salesforce-soql-sosl/guide/sforce-api-calls-soql-relationships-query-limits.html"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    relationship query limitations page
+  </a>{" "}
+  sets the boundaries: no more than 55 child-to-parent and 20 parent-to-child
+  relationships in one query, and no more than five levels in a child-to-parent
+  path. From API version 58.0, parent-to-child queries can also go five levels
+  deep (two levels on API 57.0 and earlier).
+</p>
+            <aside className="hsc-callout"><p><strong>Need help with slow queries or governor limit errors?</strong> Saasverse reviews Apex and SOQL and fixes what breaks first. See our <Link href="/salesforce-custom-development-services">Salesforce custom development services</Link>. We sign an NDA before accessing your org and reply within 24 hours.</p></aside>
           </section>
 
           <section id="first-query"><span className="hsc-kicker">Step by Step</span><h2>How to Write Your First SOQL Query</h2>
@@ -577,7 +603,18 @@ export default function Page() {
             <p>When a trigger hits a governor limit or a report and an integration disagree, we read the queries first. If you need someone inside your team for a while, you can hire <Link href="/hire-salesforce-developers">Salesforce developers from Saasverse</Link> on project or time and materials terms.</p>
           </section>
 
-          <section id="conclusion"><h2>Conclusion: Ask Small, Specific Questions of Your Data</h2><p>Salesforce SOQL is how your org, your code and your integrations read data. Keep each query focused: name one object, select only the fields you need, filter with WHERE, sort with ORDER BY and cap results with LIMIT. Use dot notation and subqueries for related records, use SOSL only for text search across objects, and respect the 100 query and 50,000 record limits in Apex. If your org is throwing limit errors or your numbers don't match, ask Saasverse for a SOQL and Apex review. We reply within 24 hours.</p>
+          <section id="conclusion"><h2>Conclusion: Ask Small, Specific Questions of Your Data</h2><p>
+  Salesforce SOQL is how your org, your code and your integrations read data.
+  Keep each query focused: name one object, select only the fields you need,
+  filter with WHERE, sort with ORDER BY and cap results with LIMIT. Use dot
+  notation and subqueries for related records, use SOSL only for text search
+  across objects, and respect the 100 query and 50,000 record limits in Apex.
+  If your org is throwing limit errors or your numbers don't match,{" "}
+  <a href="https://www.saasverse.in/contact-us">
+    ask Saasverse for a SOQL and Apex review
+  </a>
+  . We reply within 24 hours.
+</p>
             <div className="hsc-cta"><h3 className="text-xl md:text-2xl font-bold mb-3">Need Help With Salesforce SOQL and Apex?</h3><p className="text-gray-200">Talk to our Salesforce team about query performance, governor limits and secure Apex development.</p><Link href="/contact-us" className="hsc-button">Book a Free Consultation</Link></div>
           </section>
 
