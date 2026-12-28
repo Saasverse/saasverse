@@ -242,6 +242,14 @@ const blogs = [
       'Salesforce Data 360, formerly called Data Cloud, is the Salesforce product that brings customer data from many systems into one place. ',
     image: '/images/blogs/Blog_What_Is_Salesforce_Data_360.png',
   },
+    {
+    id: 30,
+    slug: 'salesforce-objects',
+    title: 'Salesforce Objects: Standard vs Custom Objects, Fields and Relationships Explained',
+    excerpt:
+      'Salesforce objects are the tables that hold your data. Each object, such as Account or Opportunity, has fields (the columns) and records (the rows). ',
+    image: '/images/blogs/Blog_Salesforce_Objects.png',
+  },
 
   
  
