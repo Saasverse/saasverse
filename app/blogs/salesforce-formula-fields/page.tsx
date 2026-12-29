@@ -508,7 +508,7 @@ export default function Page() {
     <div className={`hsc-page ${display.variable} ${text.variable}`}>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageBanner image="/images/banner/banner002.webp" title="Salesforce Formula Fields: How They Work, 8 Examples" description="Learn what Salesforce formula fields do, how to build them, and eight practical formulas for everyday CRM work." />
+      <PageBanner image="/images/banner/banner002.webp" title="Salesforce Formula Fields: What They Are, How to Build Them and 8 Examples You Can Use" description="Learn what Salesforce formula fields do, how to build them, and eight practical formulas for everyday CRM work." />
       <div className="hsc-layout">
         <aside className="hsc-toc" aria-label="In this guide">
           <p className="hsc-tocTitle">In this guide</p>
