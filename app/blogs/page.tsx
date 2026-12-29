@@ -250,6 +250,14 @@ const blogs = [
       'Salesforce objects are the tables that hold your data. Each object, such as Account or Opportunity, has fields (the columns) and records (the rows). ',
     image: '/images/blogs/Blog_Salesforce_Objects.png',
   },
+    {
+    id: 31,
+    slug: 'salesforce-formula-fields',
+    title: 'Salesforce Formula Fields: What They Are, How to Build Them and 8 Examples You Can Use',
+    excerpt:
+      'A Salesforce formula field is a custom field that calculates its own value from other fields, functions and values every time a record is viewed.',
+    image: '/images/blogs/Blog_Salesforce_Formula_Fields.png',
+  },
 
   
  
