@@ -577,7 +577,7 @@ export default function Page() {
               <div className="hsc-step"><h3>Test with real records</h3><p>Pick 20 customers your team knows well and check their unified profiles by hand.</p></div>
               <div className="hsc-step"><h3>Use it in one place</h3><p>Show the data on one page, in one segment or in one agent, then measure whether it helped before adding sources.</p></div>
             </div>
-            <p>Most of these steps are integration work. If your systems don't yet talk to Salesforce cleanly, our <Link href="/salesforce-integration-services">Salesforce integration services</Link> team can connect them before Data 360 goes live.</p>
+            <p>Most of these steps are integration work. If your systems don't yet talk to Salesforce cleanly, our <Link href="/salesforce-integration-services">Salesforce integration services</Link> team can connect them before Data 360 goes lives.</p>
           </section>
 
           <section id="checklist"><span className="hsc-kicker">Checklist</span><h2>Data 360 Readiness Checklist</h2><p>Use this before you sign for Data 360 or connect your first source.</p>
