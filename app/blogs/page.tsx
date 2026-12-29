@@ -223,7 +223,7 @@ const blogs = [
     slug: 'salesforce-record-types',
     title: 'Salesforce Record Types: What They Are, When to Use Them and How to Set Them Up',
     excerpt:
-      'Salesforce record types let one object work in different ways for different kinds of records. Each record type can have its own page layout, its own picklist values and, for leads, opportunities, cases and solutions, its own business process.',
+      'Salesforce record types let one object work in different ways for different kind of records. Each record type can have its own page layout, its own picklist values and, for leads, opportunities, cases and solutions, its own business process.',
     image: '/images/blogs/Blog_Salesforce_Record_Types.png',
   },
     {
