@@ -234,16 +234,16 @@ const blogs = [
       'Salesforce SOQL (Salesforce Object Query Language) is the language you use to read records from your Salesforce org.',
     image: '/images/blogs/Blog_Salesforce_SOQL.png',
   },
+  //   {
+  //   id: 29,
+  //   slug: 'what-is-salesforce-data-360',
+  //   title: 'What Is Salesforce Data 360 (Formerly Data Cloud)? How It Works and When You Need It',
+  //   excerpt:
+  //     'Salesforce Data 360, formerly called Data Cloud, is the Salesforce product that brings customer data from many systems into one place. ',
+  //   image: '/images/blogs/Blog_What_Is_Salesforce_Data_360.png',
+  // },
     {
     id: 29,
-    slug: 'what-is-salesforce-data-360',
-    title: 'What Is Salesforce Data 360 (Formerly Data Cloud)? How It Works and When You Need It',
-    excerpt:
-      'Salesforce Data 360, formerly called Data Cloud, is the Salesforce product that brings customer data from many systems into one place. ',
-    image: '/images/blogs/Blog_What_Is_Salesforce_Data_360.png',
-  },
-    {
-    id: 30,
     slug: 'salesforce-objects',
     title: 'Salesforce Objects: Standard vs Custom Objects, Fields and Relationships Explained',
     excerpt:
@@ -251,7 +251,7 @@ const blogs = [
     image: '/images/blogs/Blog_Salesforce_Objects.png',
   },
     {
-    id: 31,
+    id: 30,
     slug: 'salesforce-formula-fields',
     title: 'Salesforce Formula Fields: What They Are, How to Build Them and 8 Examples You Can Use',
     excerpt:
