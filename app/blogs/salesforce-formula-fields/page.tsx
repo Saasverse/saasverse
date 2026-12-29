@@ -467,7 +467,7 @@ const TITLE = "Salesforce Formula Fields: What They Are, How to Build Them and 8
 const DESCRIPTION = "What are Salesforce formula fields? Learn how they calculate values, how to build one step by step, 8 example formulas and when to use roll-up summaries.";
 
 export const metadata: Metadata = {
-  title: "Salesforce Formula Fields: How They Work, 8 Examples",
+  title: "Salesforce Formula Fields: What They Are, How to Build Them and 8 Examples You Can Use",
   description: DESCRIPTION,
   alternates: { canonical: URL_PATH },
   openGraph: { title: "Salesforce Formula Fields: How They Work, 8 Examples", description: DESCRIPTION, url: URL_PATH, type: "article", siteName: "Saasverse", images: [{ url: "/images/blogs/salesforce-formula-fields.webp", width: 1200, height: 630, alt: TITLE }] },
