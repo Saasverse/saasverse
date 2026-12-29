@@ -236,7 +236,7 @@ const blogs = [
   },
     {
     id: 29,
-    slug: 'What-Is-Salesforce-Data-360',
+    slug: 'what-is-salesforce-data-360',
     title: 'What Is Salesforce Data 360 (Formerly Data Cloud)? How It Works and When You Need It',
     excerpt:
       'Salesforce Data 360, formerly called Data Cloud, is the Salesforce product that brings customer data from many systems into one place. ',
