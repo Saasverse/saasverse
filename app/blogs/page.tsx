@@ -258,6 +258,14 @@ const blogs = [
       'A Salesforce formula field is a custom field that calculates its own value from other fields, functions and values every time a record is viewed.',
     image: '/images/blogs/Blog_Salesforce_Formula_Fields.png',
   },
+    {
+    id: 31,
+    slug: 'salesforce-page-layouts',
+    title: 'Salesforce Page Layouts: What They Control, How to Edit Them and How to Assign Them',
+    excerpt:
+      'A Salesforce page layout decides what users see on a record detail area: which fields appear and in what order, which fields are required or read-only, which buttons and quick actions show, and which related lists sit below.',
+    image: '/images/blogs/Blog_Salesforce_Page_Layouts.png',
+  },
 
   
  
