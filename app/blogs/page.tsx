@@ -266,6 +266,14 @@ const blogs = [
       'A Salesforce page layout decides what users see on a record detail area: which fields appear and in what order, which fields are required or read-only, which buttons and quick actions show, and which related lists sit below.',
     image: '/images/blogs/Blog_Salesforce_Page_Layouts.png',
   },
+    {
+    id: 32,
+    slug: 'what-is-salesforce-data-360-blog',
+    title: 'What Is Salesforce Data 360 (Formerly Data Cloud)? How It Works and When You Need It',
+    excerpt:
+      'Salesforce Data 360, formerly called Data Cloud, is the Salesforce product that brings customer data from many systems into one place.',
+    image: '/images/blogs/Blog_What_Is_Salesforce_Data_360.png',
+  },
 
   
  
