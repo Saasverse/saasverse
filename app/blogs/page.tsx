@@ -274,6 +274,14 @@ const blogs = [
       'Salesforce Data 360, formerly called Data Cloud, is the Salesforce product that brings customer data from many systems into one place.',
     image: '/images/blogs/Blog_What_Is_Salesforce_Data_360.png',
   },
+    {
+    id: 33,
+    slug: 'salesforce-approval-process',
+    title: 'Salesforce Approval Process: How It Works, How to Set It Up and When to Use Flow Approvals',
+    excerpt:
+      'A Salesforce approval process is a set of rules that sends a record, such as a discount, an expense or a contract, to the right people for sign-off.',
+    image: '/images/blogs/Blog_Salesforce_Approval_Process.png',
+  },
 
   
  
